@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading card · I</title>
+<style>
+/* ============================================================
+   Loading card · I: one layout for every loading screen.
+   Motion is CSS. JS only switches the step (setStep) and the end
+   (finish). Fonts: the product's Graphik Web and Henk-Work,
+   loaded by the app.
+   ============================================================ */
+:root {
+  --kr-ink: #3f3f3f;
+  --kr-grey: #8c8c8c;
+  --kr-line: #e9e9e9;
+  --kr-bg: #f4f7f8;
+  --kr-blue: #514eea;
+  --kr-ai: #5345ff;
+  --kr-ai-2: #9c3eff;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --step-ms: 2200ms;                 /* how long one segment takes to fill; match the real step time */
+  --font-sans: "Graphik Web", Roboto, Arial, sans-serif;
+  --font-display: "Henk-Work", Georgia, serif;
+}
+body { margin: 0; background: var(--kr-bg); color: var(--kr-ink); font-family: var(--font-sans); }
+
+.ld { display: flex; flex-direction: column; align-items: center; padding: 82px 16px 48px; text-align: center; }
+.ld__title { margin: 0; font: 400 48px/56px var(--font-display); }
+/* The subheadline always keeps its line: hidden with visibility, never display:none,
+   so screens with and without one put the card in the same place. */
+.ld__sub { margin: 5px 0 0; min-height: 24px; font-size: 16px; line-height: 24px; }
+.ld__sub:empty, .ld__sub[hidden] { display: block; visibility: hidden; }
+
+/* card */
+.ld__card {
+  box-sizing: border-box; width: 355px; max-width: 100%; min-height: 374px; margin-top: 33px; padding-bottom: 23px;
+  display: flex; flex-direction: column; gap: 16px; overflow: hidden; text-align: left;
+  background: #fff; border: 1px solid var(--kr-line); border-radius: 16px;
+  animation: ld-rise 600ms var(--ease-out) both;
+}
+.ld__art { position: relative; flex: none; height: 152px; overflow: hidden; background: linear-gradient(#f4f7f8, #9dcad9); }
+.ld__doc {
+  position: absolute; left: 50%; top: 22px; width: 110px; height: 156px; margin-left: -55px;
+  box-sizing: border-box; padding: 14px 12px; display: flex; flex-direction: column; gap: 5px;
+  background: #fff; border-radius: 4px; box-shadow: 1.8px 3.6px 9px rgba(0, 0, 0, .1);
+}
+.ld__doc i { flex: none; height: 3px; border-radius: 2px; background: #d9d9d9; transform-origin: left center; transform: scaleX(0); opacity: 0; }
+.ld__doc i.n { height: 6px; background: #565656; }
+.ld__doc i.r { height: 4px; background: #c4c4c4; }
+.ld__doc i.h { background: #c4c4c4; margin-top: 6px; }
+/* lines shown per step, keyed off data-step */
+.ld__doc i:nth-child(-n + 2) { animation: ld-grow 520ms var(--ease-out) forwards; }
+.ld[data-step="2"] .ld__doc i:nth-child(-n + 6),
+.ld[data-step="3"] .ld__doc i:nth-child(-n + 10),
+.ld[data-step="4"] .ld__doc i,
+.ld[data-step="done"] .ld__doc i { animation: ld-grow 520ms var(--ease-out) forwards; }
+
+/* progress: four segments */
+.ld__bars { display: flex; gap: 4px; padding: 0 16px; }
+.ld__bar { flex: 1 1 0; height: 4px; overflow: hidden; border-radius: 100px; background: var(--kr-line); }
+.ld__bar b { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--kr-blue); }
+.ld__bar.is-done b { width: 100%; }
+.ld__bar.is-run b { animation: ld-fill var(--step-ms) linear forwards; }
+
+/* text + button */
+.ld__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 0 16px; }
+.ld__text { padding: 0 24px; min-height: 64px; }
+.ld__text h2 { margin: 0 0 4px; font-size: 18px; line-height: 24px; font-weight: 500; }
+.ld__text p { margin: 0; font-size: 14px; line-height: 20px; color: var(--kr-grey); }
+.ld__text.is-swap { animation: ld-swap 380ms var(--ease-out) both; }
+.ld__foot { display: flex; justify-content: flex-end; }
+.ld__wait {
+  box-sizing: border-box; min-width: 126px; height: 34px; display: grid; place-items: center;
+  border: 2px solid var(--kr-ai); border-radius: 10px;
+}
+.ld__wait svg { width: 20px; height: 20px; animation: ld-spin 1s steps(8) infinite; }
+.ld__go {
+  display: none; height: 34px; padding: 0 32px; align-items: center; border: 0; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(164.9deg, var(--kr-ai), var(--kr-ai-2)); color: #fff; font: 500 14px/20px var(--font-sans);
+}
+.ld[data-step="done"] .ld__wait { display: none; }
+.ld[data-step="done"] .ld__go { display: inline-flex; animation: ld-swap 380ms var(--ease-out) both; }
+
+/* phones */
+@media (max-width: 600px) {
+  .ld { padding-top: 111px; }
+  .ld__title { font-size: 32px; line-height: 40px; }
+  .ld__sub { margin-top: 6px; }
+  .ld__card { width: 100%; margin-top: 30px; }
+}
+
+@keyframes ld-rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ld-grow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes ld-fill { from { width: 0; } to { width: 100%; } }
+@keyframes ld-swap { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ld-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld *, .ld { animation: none !important; }
+  .ld__doc i { transform: none; opacity: 0; }
+  .ld__doc i:nth-child(-n + 2),
+  .ld[data-step="2"] .ld__doc i:nth-child(-n + 6),
+  .ld[data-step="3"] .ld__doc i:nth-child(-n + 10),
+  .ld[data-step="4"] .ld__doc i, .ld[data-step="done"] .ld__doc i { opacity: 1; }
+  .ld__bar.is-run b { width: 50%; }
+}
+</style>
+</head>
+<body>
+
+<!-- data-step: 1 | 2 | 3 | 4 | done -->
+<main class="ld" id="loading" data-step="1">
+  <h1 class="ld__title">Building your resume</h1>
+  <!-- leave it empty (or add hidden) when a screen has no subheadline: it still keeps its line -->
+  <p class="ld__sub"></p>
+
+  <section class="ld__card" aria-live="polite">
+    <div class="ld__art" aria-hidden="true">
+      <div class="ld__doc">
+        <i class="n" style="width:60%"></i><i class="r" style="width:40%"></i>
+        <i class="h" style="width:30%"></i><i style="width:100%"></i><i style="width:90%"></i><i style="width:76%"></i>
+        <i class="h" style="width:36%"></i><i style="width:100%"></i><i style="width:84%"></i><i style="width:66%"></i>
+        <i class="h" style="width:24%"></i><i style="width:80%"></i><i style="width:58%"></i><i style="width:70%"></i>
+      </div>
+    </div>
+
+    <div class="ld__bars" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+      <span class="ld__bar"><b></b></span><span class="ld__bar"><b></b></span><span class="ld__bar"><b></b></span><span class="ld__bar"><b></b></span>
+    </div>
+
+    <div class="ld__body">
+      <div class="ld__text">
+        <h2 data-title>Reading your details</h2>
+        <p data-desc>Collecting everything you gave us.</p>
+      </div>
+      <div class="ld__foot">
+        <span class="ld__wait" role="status" aria-label="Working">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5345ff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4"/><path d="M19.07 4.93l-2.83 2.83" opacity=".88"/><path d="M22 12h-4" opacity=".76"/><path d="M19.07 19.07l-2.83-2.83" opacity=".64"/><path d="M12 22v-4" opacity=".52"/><path d="M4.93 19.07l2.83-2.83" opacity=".4"/><path d="M2 12h4" opacity=".28"/><path d="M4.93 4.93l2.83 2.83" opacity=".16"/></svg>
+        </span>
+        <button class="ld__go" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* The whole API: setStep(1…4) as the work moves on, finish() at the end.
+   Each loading screen passes its own four step texts (and done text). */
+const Loading = ((root, copy) => {
+  const bars = [...root.querySelectorAll('.ld__bar')];
+  const text = root.querySelector('.ld__text');
+  const title = root.querySelector('[data-title]'), desc = root.querySelector('[data-desc]');
+  const prog = root.querySelector('.ld__bars');
+  function show(i) {
+    const [h, p] = i < 4 ? copy.steps[i] : copy.done;
+    title.textContent = h; desc.textContent = p;
+    text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap');   /* replay the slide-in */
+  }
+  function setStep(n) {                     /* n: 1…4 */
+    root.dataset.step = n;
+    bars.forEach((b, i) => { b.classList.toggle('is-done', i < n - 1); b.classList.toggle('is-run', i === n - 1); });
+    prog.setAttribute('aria-valuenow', n - 1);
+    show(n - 1);
+  }
+  function finish() {
+    root.dataset.step = 'done';
+    bars.forEach(b => { b.classList.add('is-done'); b.classList.remove('is-run'); });
+    prog.setAttribute('aria-valuenow', 4);
+    show(4);
+  }
+  return { setStep, finish };
+})(document.getElementById('loading'), {
+  steps: [
+    ['Reading your details', 'Collecting everything you gave us.'],
+    ['Sorting it into sections', 'Profile, experience, education and skills.'],
+    ['Writing it up', 'Clear wording that recruiters can scan.'],
+    ['Laying it out', 'Putting it on a clean, ready-to-edit template.']
+  ],
+  done: ['Done!', 'Go to the Design tab if you want to pick different templates, layouts, or fonts.']
+});
+
+/* Demo only: one step every 2.2 s, then Done, then again. Remove in the product and
+   call Loading.setStep(n) / Loading.finish() from the real work. */
+(function demo() {
+  let n = 1; Loading.setStep(1);
+  const id = setInterval(() => {
+    n++;
+    if (n <= 4) Loading.setStep(n);
+    else if (n === 5) Loading.finish();
+    else if (n > 7) { clearInterval(id); demo(); }
+  }, 2200);
+})();
+</script>
+</body>
+</html>
