@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building your resume · H</title>
+<style>
+/* ============================================================
+   Building your resume · H "Tiny page filling up"
+   Motion is CSS. JS only says how far the build is (setProgress)
+   and when it's done (finish). Fonts: the product's Graphik Web
+   and Henk-Work, loaded by the app.
+   ============================================================ */
+:root {
+  --kr-coral: #ff5e59;
+  --kr-mint: #1da36e;
+  --kr-ink: #3f3f3f;
+  --kr-bg: #f4f7f8;
+  --kr-track: #e9e9e9;
+  --line-dark: #3f3f3f;
+  --line-mid: #c4c4c4;
+  --line-light: #e3e3e3;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --font-sans: "Graphik Web", Roboto, Arial, sans-serif;
+  --font-display: "Henk-Work", Georgia, serif;
+}
+body { margin: 0; background: var(--kr-bg); color: var(--kr-ink); font-family: var(--font-sans); }
+
+.bld {
+  min-height: calc(100vh - 128px);           /* centred between the 64px logo bar and an equal gap below */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 16px; text-align: center;
+}
+.bld__head { display: flex; flex-direction: column; align-items: center; }
+.bld__title { margin: 0; font: 400 48px/56px var(--font-display); }
+.bld__sub { margin: 16px 0 0; font-size: 16px; line-height: 24px; }
+.bld__done { display: none; }                 /* the done headline swaps in */
+.bld[data-state="done"] .bld__busy { display: none; }
+.bld[data-state="done"] .bld__done { display: flex; animation: bld-swap 420ms var(--ease-out) both; }
+
+/* the page */
+.bld__page {
+  position: relative; box-sizing: border-box;
+  width: 224px; height: 300px; margin-top: 64px; padding: 30px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #fff; border-radius: 8px; box-shadow: 0 12px 32px rgba(140, 140, 140, .22);
+  animation: bld-rise 600ms var(--ease-out) both;
+}
+.bld[data-state="done"] .bld__page { animation: bld-lift 700ms var(--ease-spring) both; }
+
+.bld__line {
+  height: 5px; border-radius: 3px; background: var(--line-light);
+  transform-origin: left center; transform: scaleX(0); opacity: 0;
+}
+.bld__line.is-name { height: 12px; background: var(--line-dark); }
+.bld__line.is-role { height: 7px; background: var(--line-mid); }
+.bld__line.is-head { height: 6px; background: var(--line-mid); margin-top: 14px; }
+.bld__line.is-on { animation: bld-grow 520ms var(--ease-out) forwards; }
+
+.bld__check {
+  position: absolute; right: -16px; bottom: -16px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--kr-mint); box-shadow: 0 4px 12px rgba(29, 163, 110, .3);
+  transform: scale(0); opacity: 0;
+}
+.bld[data-state="done"] .bld__check { animation: bld-pop 520ms var(--ease-spring) 180ms both; }
+
+/* the progress bar */
+.bld__bar { width: 240px; height: 4px; margin-top: 56px; border-radius: 2px; background: var(--kr-track); overflow: hidden; }
+.bld__fill {
+  height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 2px; background-color: var(--kr-coral);
+  background-image: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.65), rgba(255,255,255,0));
+  background-size: 80px 100%; background-repeat: no-repeat;
+  transition: width 520ms var(--ease-out), background-color 300ms;
+  animation: bld-sheen 1.4s linear infinite;
+}
+.bld[data-state="done"] .bld__fill { --p: 1; background-color: var(--kr-mint); background-image: none; animation: none; }
+
+/* phones */
+@media (max-width: 600px) {
+  .bld { min-height: calc(100vh - 112px); }
+  .bld__title { font-size: 32px; line-height: 40px; }
+  .bld__sub { margin-top: 8px; font-size: 14px; line-height: 20px; }
+  .bld__page { width: 176px; height: 236px; margin-top: 44px; padding: 22px 18px; gap: 8px; }
+  .bld__line { height: 4px; }
+  .bld__line.is-name { height: 10px; }
+  .bld__line.is-role { height: 6px; }
+  .bld__line.is-head { height: 5px; margin-top: 10px; }
+  .bld__check { right: -14px; bottom: -14px; width: 40px; height: 40px; }
+  .bld__check svg { width: 20px; height: 20px; }
+  .bld__bar { width: 200px; margin-top: 44px; }
+}
+
+@keyframes bld-rise  { from { transform: translateY(16px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bld-grow  { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes bld-lift  { 0% { transform: none; } 35% { transform: translateY(-8px) scale(1.04); } 100% { transform: none; } }
+@keyframes bld-pop   { from { transform: scale(0) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bld-swap  { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bld-sheen { from { background-position: -80px 0; } to { background-position: 280px 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bld *, .bld *::before { animation: none !important; transition: none !important; }
+  .bld__line.is-on { transform: none; opacity: 1; }
+  .bld[data-state="done"] .bld__check { transform: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- data-source: any | written | imported (picks the subtitle) -->
+<main class="bld" id="building" data-state="busy" aria-live="polite">
+  <div class="bld__head bld__busy">
+    <h1 class="bld__title">Building your resume</h1>
+    <p class="bld__sub" data-sub>We’re putting your resume together.</p>
+  </div>
+  <div class="bld__head bld__done">
+    <h1 class="bld__title">Your resume is ready</h1>
+    <p class="bld__sub">Opening it on the Design tab…</p>
+  </div>
+
+  <div class="bld__page" aria-hidden="true">
+    <i class="bld__line is-name" style="width:64%"></i>
+    <i class="bld__line is-role" style="width:40%"></i>
+    <i class="bld__line is-head" style="width:30%"></i>
+    <i class="bld__line" style="width:100%"></i>
+    <i class="bld__line" style="width:94%"></i>
+    <i class="bld__line" style="width:82%"></i>
+    <i class="bld__line is-head" style="width:36%"></i>
+    <i class="bld__line" style="width:100%"></i>
+    <i class="bld__line" style="width:90%"></i>
+    <i class="bld__line" style="width:70%"></i>
+    <i class="bld__line is-head" style="width:24%"></i>
+    <i class="bld__line" style="width:80%"></i>
+    <i class="bld__line" style="width:60%"></i>
+    <span class="bld__check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  </div>
+
+  <div class="bld__bar" role="progressbar" aria-label="Building progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="bld__fill"></div>
+  </div>
+</main>
+
+<script>
+/* The whole API: setProgress(0…1) as the build moves on, finish() when it's done. */
+const Building = (root => {
+  const lines = [...root.querySelectorAll('.bld__line')];
+  const bar = root.querySelector('.bld__bar');
+  const SUB = {
+    any: 'We’re putting your resume together.',
+    written: 'We’re turning your answers into a resume.',
+    imported: 'We’re moving your details onto a fresh template.'
+  };
+  root.querySelector('[data-sub]').textContent = SUB[root.dataset.source] || SUB.any;
+  function setProgress(p) {
+    p = Math.max(0, Math.min(1, p));
+    const n = Math.max(1, Math.round(p * lines.length));
+    lines.forEach((l, i) => l.classList.toggle('is-on', i < n));
+    root.style.setProperty('--p', p);
+    bar.setAttribute('aria-valuenow', Math.round(p * 100));
+  }
+  function finish() { setProgress(1); root.dataset.state = 'done'; }
+  function reset() { root.dataset.state = 'busy'; lines.forEach(l => l.classList.remove('is-on')); root.style.setProperty('--p', 0); }
+  return { setProgress, finish, reset };
+})(document.getElementById('building'));
+
+/* Demo only: fakes a ~6 s build and loops. Remove in the product and call
+   Building.setProgress(…) / Building.finish() from the real build steps. */
+(function demo() {
+  let t = 0; const steps = 13;
+  Building.reset();
+  const id = setInterval(() => {
+    t++;
+    if (t <= steps) Building.setProgress(t / steps);
+    if (t === steps + 1) Building.finish();
+    if (t > steps + 7) { clearInterval(id); demo(); }
+  }, 450);
+})();
+</script>
+</body>
+</html>
