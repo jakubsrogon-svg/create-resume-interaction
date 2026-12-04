@@ -257,7 +257,7 @@ body.is-mobile .statusbar {
 .gx-knob b { grid-area: 1 / 1; font-weight: 500; color: #8a5d00; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
 .gx-knob .after { color: #2e732b; }
 /* Hover and focus, from Figma's Hover variants: the resume never moves; only the accent moves or counts up */
-.gx-pill, .gx-ad, .gx-job, .gx-b.is-ai { transition: transform var(--ga-dur) var(--ga-ease), width var(--ga-dur) var(--ga-ease), left var(--ga-dur) var(--ga-ease), top var(--ga-dur) var(--ga-ease); }
+.gx-pill, .gx-ad, .gx-job, .gx .gx-b.is-ai { transition: transform var(--ga-dur) var(--ga-ease), width var(--ga-dur) var(--ga-ease), left var(--ga-dur) var(--ga-ease), top var(--ga-dur) var(--ga-ease); }
 .gx-l { position: relative; display: grid; }
 .gx-l b { grid-area: 1 / 1; font-weight: 500; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
 .gx-l .after, .gx-knob .after { opacity: 0; }
@@ -265,7 +265,7 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible) :is(.gx-l, .gx-knob) .after { opacity: 1; }
 .gx-pill.p-build { width: 101px; }
 .intent:is(:hover, :focus-visible) .gx-pill.p-build { width: 111px; transform: translateX(16px); }   /* AI writing… */
-.intent:is(:hover, :focus-visible) .gx-b.is-ai { width: 100px !important; }                        /* the AI line writes on */
+.intent:is(:hover, :focus-visible) .gx .gx-b.is-ai { width: 100px !important; }                        /* the AI line writes on */
 .intent:is(:hover, :focus-visible) .gx-ad { left: 44px; }                                          /* the job ad slides onto the resume; 6 → 8 of 8 */
 .intent:is(:hover, :focus-visible) .gx-track { --v: 94%; }                                         /* 72 → 98 */
 .intent:is(:hover, :focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #48ad43); }
@@ -3307,6 +3307,9 @@ body.has-note .au-main { padding-bottom: 96px; }
   /* the goal screen on phones (Figma: Intent collection / Mobile v2, 375 × 800): everything, Skip too, fits on load */
   body[data-screen="intent"] .page { padding-top: 24px; }
   #screen-intent::before { width: 360px; height: 665px; top: 70px; }
+  /* phones have no hover: a tap leaves the card as it is (no tint, no shadow, nothing moves) */
+  .intent:hover:not(:focus-visible) { box-shadow: none; }
+  .intent:hover:not(:focus-visible) .ga::before { opacity: 0; }
   #screen-intent .page-head h1 { font-size: 32px; line-height: 40px; letter-spacing: 0; text-wrap: wrap; }
   #screen-intent .page-head p { min-height: 0; font-size: 14px; line-height: 20px; text-wrap: wrap; }
   #screen-intent .intent-grid { margin-top: 20px; gap: 8px; }
@@ -3328,6 +3331,22 @@ body.has-note .au-main { padding-bottom: 96px; }
   /* sizes that grow and pictures that move on hover: they change at once */
   .upg-plan, .upg-plan *, .aig-chip, .trl-opt { transition-property: opacity, background-color, border-color, color, box-shadow !important; }
   .intent [class*="ga-"], .intent [class*="gx"], .intent .mv-a, .intent .mv-b, .md-open img { transition-duration: 0s !important; }
+}
+/* touch screens of any width: no hover state on the goal cards (keyboard focus keeps it) */
+@media (hover: none) {
+  .intent:hover:not(:focus-visible) { box-shadow: none; }
+  .intent:hover:not(:focus-visible) .ga::before { opacity: 0; }
+  .intent:hover:not(:focus-visible) :is(.gx-l, .gx-knob) .before { opacity: 1; }
+  .intent:hover:not(:focus-visible) :is(.gx-l, .gx-knob) .after { opacity: 0; }
+  .intent:hover:not(:focus-visible) .gx-pill { transform: none; }
+  .intent:hover:not(:focus-visible) .gx .gx-b.is-ai { width: 44px !important; }
+  .intent:hover:not(:focus-visible) .gx-ad { left: 16px; }
+  .intent:hover:not(:focus-visible) .gx-track { --v: 71%; }
+  .intent:hover:not(:focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #ffd54a); }
+  .intent:hover:not(:focus-visible) .gx-knob { border-color: #ffb61a; }
+  .intent:hover:not(:focus-visible) .gx-pill.p-build { width: 101px; }
+  .intent:hover:not(:focus-visible) .gx-pill.p-jobs { width: 109px; }
+  .intent:hover:not(:focus-visible) .gx-job { left: 102px; top: 24px; }
 }
 </style>
 
@@ -3407,7 +3426,7 @@ body.has-note .au-main { padding-bottom: 96px; }
 <p class="sr-only" id="flow-live" aria-live="polite"></p>
 <aside class="proto-note" id="proto-note" aria-label="Wireframe note" hidden><b>Note</b><span class="pn-text"></span></aside>
 <!-- Prototype version: bumped with every update, patch or minor by its size, the major only when asked (see CLAUDE.md) -->
-<div class="proto-ver" aria-label="Prototype version 2.46.2">v2.46.2</div>
+<div class="proto-ver" aria-label="Prototype version 2.46.3">v2.46.3</div>
 
 <div class="proto" role="group" aria-label="Prototype controls">
   <button class="proto-reset proto-toggle" type="button" data-action="proto-toggle" aria-expanded="false" aria-label="Prototype controls">
