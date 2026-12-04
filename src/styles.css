@@ -270,6 +270,9 @@ body.is-mobile .statusbar {
 .gx-pill.p-jobs { width: 109px; }
 .intent:is(:hover, :focus-visible) .gx-pill.p-jobs { width: 110px; transform: translateX(-1px); }  /* 92 → 96% match */
 .intent:is(:hover, :focus-visible) .gx-job { left: 94px; top: 36px; }
+/* the goal screen's spotlight (Figma's frame): a soft white glow behind the content, on the method screen's background */
+#screen-intent { position: relative; isolation: isolate; }
+#screen-intent::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 20px; width: min(1163px, 100cqw); height: 697px; border-radius: 50%; background: var(--kr-white); opacity: .75; filter: blur(50px); transform: translateX(-50%); pointer-events: none; }
 /* phone thumbnails (Figma: Goal card · Mobile · A, 64537:8520) */
 .gm-cv { top: 20px; height: 56px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 12px var(--sh); }
 .gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; filter: drop-shadow(0 3px 4px var(--sh2)); }
@@ -284,11 +287,6 @@ body.is-mobile .statusbar {
 .gm-match { position: absolute; left: 20px; top: 52px; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 5px; border-radius: 13px; background: rgba(255, 255, 255, .95); filter: drop-shadow(0 3px 5px var(--sh2)); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--kr-grey-100); }
 .gm-match .gx-ic { width: 16px; height: 16px; }
 .gm-match .gx-ic svg { width: 10px; height: 10px; }
-/* the goal screen's backdrop (the same Figma frame): a lavender wash and a soft white glow behind the content */
-body[data-screen="intent"]:not(.is-mobile), body.is-mobile[data-screen="intent"] .device { background-image: linear-gradient(180deg, rgba(243, 242, 253, .75) 49.5%, var(--kr-white) 100%); }
-#screen-intent { position: relative; isolation: isolate; }
-body[data-screen="intent"] .topbar::before { background: #f6f5fe; }
-#screen-intent::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 20px; width: min(1163px, 100cqw); height: 697px; border-radius: 50%; background: var(--kr-white); opacity: .75; filter: blur(50px); transform: translateX(-50%); pointer-events: none; }
 
 /* ---------- Creation screen ---------- */
 .methods { width: 100%; max-width: var(--card-w); margin: var(--sp-section) auto 0; }
@@ -3305,11 +3303,11 @@ body.has-note .au-main { padding-bottom: 96px; }
   .gm { display: block; }
   /* the goal screen on phones (Figma: Intent collection / Mobile v2, 375 × 800): everything, Skip too, fits on load */
   body[data-screen="intent"] .page { padding-top: 24px; }
+  #screen-intent::before { width: 360px; height: 665px; top: 70px; }
   #screen-intent .page-head h1 { font-size: 32px; line-height: 40px; letter-spacing: 0; text-wrap: wrap; }
   #screen-intent .page-head p { min-height: 0; font-size: 14px; line-height: 20px; text-wrap: wrap; }
   #screen-intent .intent-grid { margin-top: 20px; gap: 8px; }
   #screen-intent .text-link { margin-top: 16px; }
-  #screen-intent::before { width: 360px; height: 665px; top: 70px; }
   .intent-text { padding-inline: 0; }
   .btn { min-height: 44px; }
 }
