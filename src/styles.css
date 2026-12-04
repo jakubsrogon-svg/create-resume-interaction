@@ -213,64 +213,72 @@ body.is-mobile .statusbar {
 .ln.dk { background: #cfcfcf; }
 .ln.w90 { width: 90%; } .ln.w80 { width: 80%; } .ln.w70 { width: 70%; } .ln.w60 { width: 60%; } .ln.w50 { width: 50%; } .ln.w40 { width: 40%; } .ln.w30 { width: 30%; }
 
-/* Goal card pictures (.ga-*): each shows the outcome its card promises, on a 156px stage in a 210px box.
+/* Goal card pictures (Figma: Intent screen [new] – modal-style visuals, 64306:8606): a tinted panel, a blurred glow,
+   a glass resume and one accent. .gx is the desktop picture (a 210px stage), .gm the phone thumbnail (96px).
    Still at rest; on hover or keyboard focus one or two pieces ease into place and back (500ms, the design's curve). */
 .ga { --ga-ease: cubic-bezier(.22, .8, .28, 1); --ga-dur: .5s; position: relative; height: 210px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
-.ga.t-build { background: var(--kr-primary-tint); --ga-tint: rgba(255, 94, 89, .08); }
-.ga.t-tailor { background: var(--kr-blue-tint); --ga-tint: rgba(81, 78, 234, .06); }
-.ga.t-ats { background: var(--kr-mint-tint); --ga-tint: rgba(29, 163, 110, .08); }
-.ga.t-jobs { background: var(--kr-beige); --ga-tint: rgba(255, 193, 7, .12); }
+.ga.t-build { background: linear-gradient(135deg, #fff7f6 8.3%, #ffd9d4 91.7%); --glow: #ffd9d4; --sh: rgba(160, 40, 31, .1); --sh2: rgba(160, 40, 31, .16); --ga-tint: rgba(255, 94, 89, .06); }
+.ga.t-tailor { background: linear-gradient(135deg, #f8f7ff 8.3%, #dcd9fb 91.7%); --glow: #dcd9fb; --sh: rgba(36, 33, 140, .1); --sh2: rgba(36, 33, 140, .16); --ga-tint: rgba(81, 78, 234, .05); }
+.ga.t-ats { background: linear-gradient(rgba(29, 163, 110, .08), rgba(29, 163, 110, .08)), linear-gradient(135deg, #f5fbf5 8.3%, #cfeccf 91.7%); --glow: #cfeccf; --sh: rgba(31, 90, 28, .1); --sh2: rgba(31, 90, 28, .16); --ga-tint: rgba(29, 163, 110, .06); }
+.ga.t-jobs { background: linear-gradient(135deg, #fffaf2 8.3%, #fde2b3 91.7%); --glow: #fde2b3; --sh: rgba(120, 80, 0, .1); --sh2: rgba(120, 80, 0, .16); --ga-tint: rgba(255, 193, 7, .08); }
 /* Hover: the picture's background deepens with a tint of its colour */
-.ga::before { content: ""; position: absolute; inset: 0; background: var(--ga-tint); opacity: 0; transition: opacity var(--ga-dur) var(--ga-ease); }
+.ga::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--ga-tint); opacity: 0; transition: opacity var(--ga-dur) var(--ga-ease); }
 .intent:is(:hover, :focus-visible) .ga::before { opacity: 1; }
-.ga-stage { position: relative; width: 156px; height: 156px; --ga-bar: var(--kr-grey-60); --ga-chip: var(--kr-grey-60); --ga-shadow: 0 4px 14px rgba(0, 0, 0, .1); }
-/* The resume (Figma's light Template/CV): a grey header band with a white avatar and bars, grey bars below */
-.ga-doc { position: absolute; width: 104px; height: 143px; overflow: hidden; border-radius: 8px; background: var(--kr-white); box-shadow: 2.6px 5.2px 26px rgba(0, 0, 0, .1); transition: transform var(--ga-dur) var(--ga-ease), box-shadow var(--ga-dur) var(--ga-ease); }
-.ga-doc.is-sm { width: 84px; height: 115.5px; border-radius: 6.4px; }
-.ga-doc svg { display: block; width: 100%; height: 100%; fill: var(--kr-grey-60); }
-.ga-doc svg .lt { fill: var(--kr-grey-20); }
-.ga-doc svg .ai { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(.22); transition: transform var(--ga-dur) var(--ga-ease); }
-.ga-b { display: block; height: 3px; border-radius: 1.5px; background: var(--ga-bar); }
-.ga-av { border-radius: 50%; flex: none; }
-.ga-row { display: flex; align-items: center; gap: 5px; }
-.ga-col { display: grid; gap: 4px; flex: 1; min-width: 0; }
-/* A company card or a job ad: a greeked logo square and bars */
-.ga-logo { position: absolute; width: 50px; display: grid; gap: 4px; padding: 6px; border-radius: 4px; background: var(--kr-white); box-shadow: var(--ga-shadow); transition: transform var(--ga-dur) var(--ga-ease); }
-.ga-logo .ga-sq { width: 12px; height: 12px; border-radius: 3px; background: var(--ga-chip); flex: none; }
-.ga-logo .ga-col { gap: 3px; }
-.ga-logo.ad { width: 62px; padding: 8px 7px; gap: 5px; }
-/* The one accent: a plate carrying one phrase (white text on its colour, a white rim), sparkles or the meter */
-.ga-plate { position: absolute; display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px 0 8px; border: 2px solid var(--kr-white); border-radius: 12px; color: var(--kr-white); font-size: 10px; line-height: 1; font-weight: 600; white-space: nowrap; box-shadow: var(--ga-shadow); transition: transform var(--ga-dur) var(--ga-ease); }
-.ga-plate svg { flex: none; }
-.ga-plate.is-label { background: var(--kr-blue); }
-.ga-plate.is-affirm { background: var(--kr-mint); }
-.ga-stars { position: absolute; left: 0; top: 0; }
-.ga-star { position: absolute; fill: var(--kr-yellow); transition: transform var(--ga-dur) var(--ga-ease); }
-.ga-star.s1 { left: 118px; top: -8px; }
-.ga-star.s2 { left: 142px; top: 16px; }
-.ga-star.s3 { left: 145px; top: -7px; }
-.ga-meter { position: absolute; left: 0; right: 0; top: 58px; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px 0 9px; border-radius: 15px; background: var(--kr-white); box-shadow: var(--ga-shadow); }
-.ga-meter-l { font-size: 8.5px; line-height: 1; font-weight: 600; color: var(--kr-grey-100); white-space: nowrap; }
-.ga-track { --v: 62%; position: relative; flex: 1; height: 6px; border-radius: 3px; background: #eff1f3; }
-.ga-fill { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #e80029 0%, var(--kr-yellow) 55%, var(--kr-mint) 100%); clip-path: inset(0 calc(100% - var(--v)) 0 0 round 3px); transition: clip-path var(--ga-dur) var(--ga-ease); }
-.ga-knob { position: absolute; top: 50%; left: var(--v); width: 22px; height: 22px; display: grid; place-items: center; border: 2px solid var(--kr-mint); border-radius: 50%; background: var(--kr-white); transform: translate(-50%, -50%); transition: left var(--ga-dur) var(--ga-ease); }
-.ga-knob b { grid-area: 1 / 1; font-size: 8.5px; line-height: 1; font-weight: 600; color: var(--kr-mint); transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
-.ga-knob .after { opacity: 0; }
-/* Hover or keyboard focus: one or two pieces ease into place and back */
-.intent:is(:hover, :focus-visible) .ga-doc.is-main { transform: translateY(-3px); box-shadow: 3px 8px 30px rgba(0, 0, 0, .14); }
-.intent:is(:hover, :focus-visible) .ga-doc svg .ai { transform: none; }
-.intent:is(:hover, :focus-visible) .ga-star.s1 { transform: scale(1.18) rotate(18deg); }
-.intent:is(:hover, :focus-visible) .ga-star.s2 { transform: scale(.8) rotate(-12deg); }
-.intent:is(:hover, :focus-visible) .ga-star.s3 { transform: scale(1.25); }
-.intent:is(:hover, :focus-visible) .ga-logo.ad { transform: translate(-3px, -3px); }
-.intent:is(:hover, :focus-visible) .ga-plate.is-label { transform: translateX(4px); }
-.intent:is(:hover, :focus-visible) .ga-track { --v: 92%; }
-.intent:is(:hover, :focus-visible) .ga-knob .before { opacity: 0; }
-.intent:is(:hover, :focus-visible) .ga-knob .after { opacity: 1; }
-.intent:is(:hover, :focus-visible) .ga-logo.l1 { transform: translate(-3px, -3px); }
-.intent:is(:hover, :focus-visible) .ga-logo.l2 { transform: translate(3px, 0); }
-.intent:is(:hover, :focus-visible) .ga-logo.l3 { transform: translate(-3px, 3px); }
-.intent:is(:hover, :focus-visible) .ga-plate.is-affirm { transform: scale(1.06); }
+.gx, .gm { position: relative; overflow: hidden; flex: none; }
+.gx { width: 210px; height: 210px; }
+.gm { display: none; width: 96px; height: 96px; }
+.gx::before, .gm::before { content: ""; position: absolute; border-radius: 50%; background: var(--glow); opacity: .7; }
+.gx::before { left: -50px; top: 100px; width: 160px; height: 160px; filter: blur(22px); }
+.gm::before { left: -24px; top: 44px; width: 72px; height: 72px; filter: blur(12px); }
+.gx-b { position: absolute; display: block; border-radius: 99px; background: #e3e3ea; }
+.gx-b.is-av { border-radius: 50%; }
+.gx-b.is-ai { background: linear-gradient(170deg, #5345ff, #9c3eff); }
+.gx-b.is-kw { background: rgba(81, 78, 234, .24); }
+/* glass: the resume, the job ad and the job card */
+.gx-cv, .gx-ad, .gx-job, .gm-cv, .gm-job { position: absolute; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+.gx-cv { width: 164px; height: 228px; border-radius: 15px; background: rgba(255, 255, 255, .66); box-shadow: 0 8px 20px var(--sh); }
+.gx-ad { left: 16px; top: 56px; width: 96px; height: 70px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .82); box-shadow: 0 8px 20px var(--sh); }
+.gx-job { left: 102px; top: 24px; width: 92px; height: 50px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .9); box-shadow: 0 8px 20px var(--sh); }
+.gx-co { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: #ffb61a; }
+.gx-pill, .gx-score { position: absolute; box-sizing: border-box; border: 1px solid #fff; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); filter: drop-shadow(0 6px 8px var(--sh2)); color: var(--kr-grey-100); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+.gx-pill { display: flex; align-items: center; gap: 6px; height: 30px; padding-left: 4px; border-radius: 15px; }
+.gx-ic { width: 18px; height: 18px; display: grid; place-items: center; flex: none; border-radius: 99px; }
+.gx-ic.ai { background: linear-gradient(135deg, #5345ff 8%, #9c3eff 92%); }
+.gx-ic.blue { background: var(--kr-blue); }
+.gx-ic.green { background: #48ad43; }
+/* the ATS score bar: 72, and 94 on hover */
+.gx-score { left: 16px; top: 110px; width: 178px; height: 44px; display: flex; align-items: center; gap: 15px; padding: 0 15px 0 12px; border-radius: 22px; }
+.gx-track { --v: 71%; position: relative; flex: 1; height: 6px; border-radius: 3px; background: #ececf0; }
+.gx-fill { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #ffd54a); clip-path: inset(0 calc(100% - var(--v)) 0 0 round 3px); transition: clip-path var(--ga-dur) var(--ga-ease); }
+.gx-knob { position: absolute; top: 50%; left: var(--v); width: 28px; height: 28px; display: grid; place-items: center; box-sizing: border-box; border: 2px solid #ffb61a; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(31, 90, 28, .14); transform: translate(-50%, -50%); transition: left var(--ga-dur) var(--ga-ease), border-color var(--ga-dur) var(--ga-ease); }
+.gx-knob b { grid-area: 1 / 1; font-weight: 500; color: #8a5d00; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
+.gx-knob .after { opacity: 0; color: #2e732b; }
+.mv-a, .mv-b { transition: transform var(--ga-dur) var(--ga-ease); }
+.intent:is(:hover, :focus-visible) .mv-a { transform: translate(-6px, -6px); }
+.intent:is(:hover, :focus-visible) .mv-b { transform: translate(6px, -4px); }
+.intent:is(:hover, :focus-visible) .gx-track { --v: 94%; }
+.intent:is(:hover, :focus-visible) .gx-knob { border-color: #48ad43; }
+.intent:is(:hover, :focus-visible) .gx-knob .before { opacity: 0; }
+.intent:is(:hover, :focus-visible) .gx-knob .after { opacity: 1; }
+/* phone thumbnails (Figma: Goal card · Mobile · A, 64537:8520) */
+.gm-cv { top: 20px; height: 56px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 12px var(--sh); }
+.gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; filter: drop-shadow(0 3px 4px var(--sh2)); }
+.gm-badge svg { width: 14px; height: 14px; }
+.gm-badge.ai { background: linear-gradient(135deg, #5345ff 8%, #9c3eff 92%); }
+.gm-badge.blue { border-radius: 13px; background: var(--kr-blue); }
+.gm-ring { position: absolute; left: 16px; top: 16px; width: 64px; height: 64px; box-sizing: border-box; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; background: rgba(255, 255, 255, .82); box-shadow: 0 4px 12px var(--sh); }
+.gm-ring svg, .gm-ring b { grid-area: 1 / 1; }
+.gm-ring b { font-size: 18px; line-height: 20px; font-weight: 500; color: #2e732b; }
+.gm-job { left: 14px; top: 18px; width: 68px; height: 40px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .86); box-shadow: 0 4px 12px var(--sh); }
+.gm-job .gx-co { left: 6px; top: 6px; border-radius: 7px; }
+.gm-match { position: absolute; left: 20px; top: 52px; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 5px; border-radius: 13px; background: rgba(255, 255, 255, .95); filter: drop-shadow(0 3px 5px var(--sh2)); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--kr-grey-100); }
+.gm-match .gx-ic { width: 16px; height: 16px; }
+.gm-match .gx-ic svg { width: 10px; height: 10px; }
+/* the goal screen's backdrop (the same Figma frame): a lavender wash and a soft white glow behind the content */
+body[data-screen="intent"]:not(.is-mobile), body.is-mobile[data-screen="intent"] .device { background-image: linear-gradient(180deg, rgba(243, 242, 253, .75) 49.5%, var(--kr-white) 100%); }
+#screen-intent { position: relative; isolation: isolate; }
+body[data-screen="intent"] .topbar::before { background: #f6f5fe; }
+#screen-intent::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 20px; width: min(1163px, 100cqw); height: 697px; border-radius: 50%; background: var(--kr-white); opacity: .75; filter: blur(50px); transform: translateX(-50%); pointer-events: none; }
 
 /* ---------- Creation screen ---------- */
 .methods { width: 100%; max-width: var(--card-w); margin: var(--sp-section) auto 0; }
@@ -3283,7 +3291,9 @@ body.has-note .au-main { padding-bottom: 96px; }
   /* Goal cards as rows (Figma's mobile card): a 96px picture on the left, its 156px stage scaled to 72px */
   .intent { flex-direction: row; align-items: center; gap: 20px; padding: 12px; }
   .ga { width: 96px; height: 96px; display: block; flex: none; }
-  .ga-stage { position: absolute; left: 12px; top: 12px; transform: scale(calc(72 / 156)); transform-origin: 0 0; }
+  .gx { display: none; }
+  .gm { display: block; }
+  #screen-intent::before { width: 360px; height: 665px; top: 70px; }
   .intent-text { padding-inline: 0; }
   .btn { min-height: 44px; }
 }
@@ -3300,5 +3310,5 @@ body.has-note .au-main { padding-bottom: 96px; }
   .acc-inner > .ebody { transform: none !important; }
   /* sizes that grow and pictures that move on hover: they change at once */
   .upg-plan, .upg-plan *, .aig-chip, .trl-opt { transition-property: opacity, background-color, border-color, color, box-shadow !important; }
-  .intent [class*="ga-"], .md-open img { transition-duration: 0s !important; }
+  .intent [class*="ga-"], .intent [class*="gx"], .intent .mv-a, .intent .mv-b, .md-open img { transition-duration: 0s !important; }
 }

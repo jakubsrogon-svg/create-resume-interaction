@@ -56,41 +56,37 @@
   const icon = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
   /* ---------- Goal cards ----------
-     Figma: Kickresume 3.0 › Intent screen [new] (61797:3677). Copy is task-first, the benefit in the description.
-     Each picture shows the outcome its card promises and only moves on hover or keyboard focus (CSS, .ga-*). */
-  /* Goal card pictures, in the Greeked Illustration System (the user's design system: greeked resume documents with a
-     navy header band, grey bars and exactly one coloured accent per picture, the idea the card is about) */
-  const gb = w => `<i class="ga-b" style="width:${w}%"></i>`;
-  /* The resume: Figma's light Template/CV (Kickresume 3.0 › 62887:11907), drawn at its own 157 × 216 and scaled to fit */
-  const GA_CV = [
-    [0, 0, 157.2, 39.3, 0, 'hd'], [7.9, 7.9, 23.6, 23.6, 11.8, 'lt'], [39.3, 7.9, 39.3, 7.9, 3.45, 'lt'], [39.3, 19.7, 90.4, 3.9, 1.95, 'lt'], [39.3, 27.5, 90.4, 3.9, 1.95, 'lt'],
-    [7.9, 47.2, 35.4, 11.8], [7.9, 62.9, 141.5, 3.9], [7.9, 70.8, 141.5, 3.9], [7.9, 78.6, 141.5, 3.9], [7.9, 86.5, 51.1, 3.9],
-    [7.9, 102.2, 35.4, 11.8], [7.9, 117.9, 43.2, 3.9], [7.9, 125.8, 19.7, 3.9], [7.9, 133.6, 31.4, 3.9],
-    [7.9, 145.4, 35.4, 11.8], [7.9, 161.1, 59, 3.9], [7.9, 169, 51.1, 3.9], [7.9, 176.9, 39.3, 3.9], [7.9, 184.7, 39.3, 3.9], [7.9, 192.6, 23.6, 3.9],
-    [78.6, 102.2, 35.4, 11.8], [78.6, 121.8, 43.2, 3.9], [78.6, 129.7, 43.2, 3.9], [78.6, 141.5, 35.4, 11.8],
-    [78.6, 161.1, 15.7, 7.9], [98.3, 161.1, 15.7, 7.9], [117.9, 161.1, 15.7, 7.9], [78.6, 172.9, 15.7, 7.9], [98.3, 172.9, 31.4, 7.9], [78.6, 184.7, 31.4, 7.9], [114, 184.7, 19.7, 7.9]
-  ].map(([x, y, w, h, r = 3.45, c = '']) => `<rect${c ? ` class="${c}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(r, h / 2)}"/>`).join('');
-  const gaDoc = (cls = '', style = '', extra = '') => `<div class="ga-doc ${cls}" style="${style}"><svg viewBox="0 0 157.2 216.2" preserveAspectRatio="none">${GA_CV}${extra}</svg></div>`;
-  const gaLogo = (cls, style) => `<div class="ga-logo ${cls}" style="${style}"><span class="ga-row"><span class="ga-sq"></span><span class="ga-col">${gb(80)}${gb(52)}</span></span>${gb(100)}${gb(76)}</div>`;
-  const gaStar = (cls, size) => `<svg class="ga-star ${cls}" viewBox="0 0 24 24" width="${size}" height="${size}"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg>`;
-  const gaTick = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.2 6l2.6 2.6 5-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+     Figma: Kickresume 3.0 › Intent screen [new] – modal-style visuals (64306:8606): desktop "Intent collection (code)"
+     (64306:8887, cards from "Goal card · glass · big CV", 64535:8520) and mobile v2 (64306:8902, "Goal card · Mobile ·
+     A (simple visual)", 64537:8520). Each picture: a tinted panel, a blurred glow, a glass resume and one accent, the
+     card's idea. Desktop draws .gx (a 210px stage), phones .gm (a 96px thumbnail); only hover/focus moves (CSS). */
+  const gxb = (x, y, w, h, cls = '') => `<i class="gx-b${cls ? ' ' + cls : ''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></i>`;
+  /* the glass resume's bars, from Figma's export (x, y, w, h inside the 1px glass border) */
+  const GX_HEAD = gxb(14, 14, 24, 24, 'is-av') + gxb(48, 17, 68, 8) + gxb(48, 31, 46, 6);
+  const gxCv = (cls, style, bars) => `<div class="gx-cv ${cls}" style="${style}">${bars}</div>`;
+  const GX_TICK = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 6.25 4.75 8.5 9.5 3.75" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const GX_SPARK = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path fill="#fff" d="M6 1.25c.18 0 .33.12.37.29l.6 2.3c.07.29.22.55.43.76.21.21.47.36.76.43l2.3.6a.38.38 0 0 1 0 .74l-2.3.6c-.29.07-.55.22-.76.43-.21.21-.36.47-.43.76l-.6 2.3a.38.38 0 0 1-.74 0l-.6-2.3a1.6 1.6 0 0 0-1.19-1.19l-2.3-.6a.38.38 0 0 1 0-.74l2.3-.6c.29-.07.55-.22.76-.43.21-.21.36-.47.43-.76l.6-2.3A.38.38 0 0 1 6 1.25z"/></svg>';
+  const GX_CASE = '<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.21 4.09h7.58c.81 0 1.46.65 1.46 1.45v4.67c0 .81-.65 1.46-1.46 1.46H3.21c-.81 0-1.46-.65-1.46-1.46V5.54c0-.8.65-1.45 1.46-1.45zM4.96 4.09v-.88c0-.48.39-.88.87-.88h2.34c.48 0 .87.4.87.88v.88" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const gxPill = (cls, style, tile, label) => `<span class="gx-pill ${cls}" style="${style}"><span class="gx-ic ${tile}">${tile === 'ai' ? GX_SPARK : GX_TICK}</span>${label}</span>`;
   const GOALS = [
-    // Solo · magic: one resume, the AI sparkles at its corner
     { id: 'build', title: 'Build my resume', desc: 'Start from LinkedIn or a file. AI helps with the rest.', icon: 'file',
-      art: `<div class="ga-stage">${gaDoc('is-main', 'left:26px;top:7px', '<rect class="ai" x="7.9" y="202.4" width="141.5" height="3.9" rx="1.95"/>')}
-        <span class="ga-stars">${gaStar('s1', 24)}${gaStar('s2', 14)}${gaStar('s3', 10)}</span></div>` },
-    // a job ad behind the resume · label: the plate saying the resume now matches it
+      art: `<div class="gx">${gxCv('mv-a', 'left:68px;top:28px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 110, 6) + gxb(14, 83, 44, 8, 'is-ai') + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6) + gxb(14, 178, 99, 6))}
+        ${gxPill('mv-b', 'left:38px;top:134px;width:101px', 'ai', 'AI writing')}</div>
+        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK}</span></div>` },
     { id: 'tailor', title: 'Tailor my resume', desc: 'Paste a job ad and match your resume to its keywords.', icon: 'target',
-      art: `<div class="ga-stage">${gaLogo('ad', 'left:0;top:12px')}${gaDoc('is-main', 'left:44px;top:7px')}
-        <span class="ga-plate is-label" style="left:2px;top:96px">${gaTick}Keywords matched</span></div>` },
-    // Overlay · the ATS Score meter crossing the resume
+      art: `<div class="gx">${gxCv('', 'left:92px;top:32px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 36, 11, 'is-kw') + gxb(57, 69, 46, 11, 'is-kw') + gxb(14, 83, 91, 6) + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6))}
+        <div class="gx-ad mv-a">${gxb(8, 8, 40, 5)}${gxb(8, 18, 28, 4)}${gxb(8, 34, 26, 8, 'is-kw')}${gxb(38, 34, 32, 8, 'is-kw')}${gxb(8, 46, 34, 8, 'is-kw')}</div>
+        ${gxPill('mv-b', 'left:16px;top:150px;width:136px', 'blue', '6 of 8 keywords')}</div>
+        <div class="gm"><div class="gm-cv" style="left:16px;width:64px">${gxb(8, 9, 28, 5)}${gxb(8, 21, 22, 8, 'is-kw')}${gxb(33, 21, 18, 8, 'is-kw')}${gxb(8, 33, 30, 8, 'is-kw')}</div><span class="gm-badge blue">${GX_TICK}</span></div>` },
     { id: 'ats', title: 'Pass the ATS check', desc: 'Find and fix what could get your resume auto-rejected.', icon: 'shield',
-      art: `<div class="ga-stage">${gaDoc('', 'left:26px;top:7px')}
-        <span class="ga-meter"><span class="ga-meter-l">ATS Score</span><span class="ga-track"><i class="ga-fill"></i><span class="ga-knob"><b class="before">72</b><b class="after">94</b></span></span></span></div>` },
-    // Match · company cards around the resume, affirm: the match plate
-    { id: 'jobs', title: 'Find jobs that fit me', desc: 'Get open roles matched to your skills and experience.', icon: 'briefcase',
-      art: `<div class="ga-stage">${gaDoc('is-sm', 'left:36px;top:14px')}${gaLogo('l1', 'left:-8px;top:0')}${gaLogo('l2', 'left:114px;top:38px')}${gaLogo('l3', 'left:-4px;top:110px')}
-        <span class="ga-plate is-affirm" style="left:30px;top:68px">${gaTick}96% match</span></div>` }
+      art: `<div class="gx">${gxCv('mv-a', 'left:25px;top:40px;width:160px;height:222px', gxb(14, 14, 24, 24, 'is-av') + gxb(46, 17, 67, 7) + gxb(46, 30, 44, 6) + gxb(14, 52, 41, 7) + gxb(14, 67, 107, 6) + gxb(14, 80, 89, 6) + gxb(14, 106, 52, 7) + gxb(14, 120, 102, 6) + gxb(14, 134, 78, 6) + gxb(14, 147, 91, 6) + gxb(14, 160, 65, 6))}
+        <span class="gx-score"><span class="gx-score-l">ATS score</span><span class="gx-track"><i class="gx-fill"></i><span class="gx-knob"><b class="before">72</b><b class="after">94</b></span></span></span></div>
+        <div class="gm"><span class="gm-ring"><svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#dcefdc" stroke-width="5"/><circle cx="26" cy="26" r="23" fill="none" stroke="#48ad43" stroke-width="5" stroke-linecap="round" stroke-dasharray="141.6 144.5" transform="rotate(-90 26 26)"/></svg><b>98</b></span></div>` },
+    { id: 'jobs', title: 'Get matched to jobs', desc: 'AI finds roles that fit you and shows how well you match.', icon: 'briefcase',
+      art: `<div class="gx">${gxCv('', 'left:16px;top:64px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 110, 6) + gxb(14, 83, 91, 6) + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6))}
+        <div class="gx-job mv-a"><span class="gx-co">${GX_CASE}</span>${gxb(40, 10, 40, 5)}${gxb(40, 20, 28, 4)}</div>
+        ${gxPill('mv-b', 'left:85px;top:150px;width:109px', 'green', '92% match')}</div>
+        <div class="gm"><div class="gm-job"><span class="gx-co">${GX_CASE}</span>${gxb(36, 10, 22, 5)}${gxb(36, 20, 16, 4)}</div><span class="gm-match"><span class="gx-ic green">${GX_TICK}</span>96%</span></div>` }
   ];
 
   let intentLayout = 'grid';
