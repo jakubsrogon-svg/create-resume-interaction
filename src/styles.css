@@ -217,10 +217,10 @@ body.is-mobile .statusbar {
    a glass resume and one accent. .gx is the desktop picture (a 210px stage), .gm the phone thumbnail (96px).
    Still at rest; on hover or keyboard focus one or two pieces ease into place and back (500ms, the design's curve). */
 .ga { --ga-ease: cubic-bezier(.22, .8, .28, 1); --ga-dur: .5s; position: relative; height: 210px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
-.ga.t-build { background: linear-gradient(135deg, #fff7f6 8.3%, #ffd9d4 91.7%); --glow: #ffd9d4; --sh: rgba(160, 40, 31, .1); --sh2: rgba(160, 40, 31, .16); --ga-tint: rgba(255, 94, 89, .06); }
-.ga.t-tailor { background: linear-gradient(135deg, #f8f7ff 8.3%, #dcd9fb 91.7%); --glow: #dcd9fb; --sh: rgba(36, 33, 140, .1); --sh2: rgba(36, 33, 140, .16); --ga-tint: rgba(81, 78, 234, .05); }
-.ga.t-ats { background: linear-gradient(rgba(29, 163, 110, .08), rgba(29, 163, 110, .08)), linear-gradient(135deg, #f5fbf5 8.3%, #cfeccf 91.7%); --glow: #cfeccf; --sh: rgba(31, 90, 28, .1); --sh2: rgba(31, 90, 28, .16); --ga-tint: rgba(29, 163, 110, .06); }
-.ga.t-jobs { background: linear-gradient(135deg, #fffaf2 8.3%, #fde2b3 91.7%); --glow: #fde2b3; --sh: rgba(120, 80, 0, .1); --sh2: rgba(120, 80, 0, .16); --ga-tint: rgba(255, 193, 7, .08); }
+.ga.t-build { background: linear-gradient(135deg, #fff7f6 8.3%, #ffd9d4 91.7%); --glow: #ffd9d4; --sh: rgba(160, 40, 31, .1); --sh2: rgba(160, 40, 31, .16); --ga-tint: rgba(255, 94, 89, .08); }
+.ga.t-tailor { background: linear-gradient(135deg, #f8f7ff 8.3%, #dcd9fb 91.7%); --glow: #dcd9fb; --sh: rgba(36, 33, 140, .1); --sh2: rgba(36, 33, 140, .16); --ga-tint: rgba(81, 78, 234, .06); }
+.ga.t-ats { background: linear-gradient(rgba(29, 163, 110, .08), rgba(29, 163, 110, .08)), linear-gradient(135deg, #f5fbf5 8.3%, #cfeccf 91.7%); --glow: #cfeccf; --sh: rgba(31, 90, 28, .1); --sh2: rgba(31, 90, 28, .16); --ga-tint: rgba(29, 163, 110, .08); }
+.ga.t-jobs { background: linear-gradient(135deg, #fffaf2 8.3%, #fde2b3 91.7%); --glow: #fde2b3; --sh: rgba(120, 80, 0, .1); --sh2: rgba(120, 80, 0, .16); --ga-tint: rgba(255, 193, 7, .12); }
 /* Hover: the picture's background deepens with a tint of its colour */
 .ga::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--ga-tint); opacity: 0; transition: opacity var(--ga-dur) var(--ga-ease); }
 .intent:is(:hover, :focus-visible) .ga::before { opacity: 1; }
@@ -252,14 +252,24 @@ body.is-mobile .statusbar {
 .gx-fill { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #ffd54a); clip-path: inset(0 calc(100% - var(--v)) 0 0 round 3px); transition: clip-path var(--ga-dur) var(--ga-ease); }
 .gx-knob { position: absolute; top: 50%; left: var(--v); width: 28px; height: 28px; display: grid; place-items: center; box-sizing: border-box; border: 2px solid #ffb61a; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(31, 90, 28, .14); transform: translate(-50%, -50%); transition: left var(--ga-dur) var(--ga-ease), border-color var(--ga-dur) var(--ga-ease); }
 .gx-knob b { grid-area: 1 / 1; font-weight: 500; color: #8a5d00; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
-.gx-knob .after { opacity: 0; color: #2e732b; }
-.mv-a, .mv-b { transition: transform var(--ga-dur) var(--ga-ease); }
-.intent:is(:hover, :focus-visible) .mv-a { transform: translate(-6px, -6px); }
-.intent:is(:hover, :focus-visible) .mv-b { transform: translate(6px, -4px); }
-.intent:is(:hover, :focus-visible) .gx-track { --v: 94%; }
+.gx-knob .after { color: #2e732b; }
+/* Hover and focus, from Figma's Hover variants: the resume never moves; only the accent moves or counts up */
+.gx-pill, .gx-ad, .gx-job, .gx-b.is-ai { transition: transform var(--ga-dur) var(--ga-ease), width var(--ga-dur) var(--ga-ease), left var(--ga-dur) var(--ga-ease), top var(--ga-dur) var(--ga-ease); }
+.gx-l { position: relative; display: grid; }
+.gx-l b { grid-area: 1 / 1; font-weight: 500; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
+.gx-l .after, .gx-knob .after { opacity: 0; }
+.intent:is(:hover, :focus-visible) :is(.gx-l, .gx-knob) .before { opacity: 0; }
+.intent:is(:hover, :focus-visible) :is(.gx-l, .gx-knob) .after { opacity: 1; }
+.gx-pill.p-build { width: 101px; }
+.intent:is(:hover, :focus-visible) .gx-pill.p-build { width: 111px; transform: translateX(16px); }   /* AI writing… */
+.intent:is(:hover, :focus-visible) .gx-b.is-ai { width: 100px !important; }                        /* the AI line writes on */
+.intent:is(:hover, :focus-visible) .gx-ad { left: 44px; }                                          /* the job ad slides onto the resume; 6 → 8 of 8 */
+.intent:is(:hover, :focus-visible) .gx-track { --v: 94%; }                                         /* 72 → 98 */
+.intent:is(:hover, :focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #48ad43); }
 .intent:is(:hover, :focus-visible) .gx-knob { border-color: #48ad43; }
-.intent:is(:hover, :focus-visible) .gx-knob .before { opacity: 0; }
-.intent:is(:hover, :focus-visible) .gx-knob .after { opacity: 1; }
+.gx-pill.p-jobs { width: 109px; }
+.intent:is(:hover, :focus-visible) .gx-pill.p-jobs { width: 110px; transform: translateX(-1px); }  /* 92 → 96% match */
+.intent:is(:hover, :focus-visible) .gx-job { left: 94px; top: 36px; }
 /* phone thumbnails (Figma: Goal card · Mobile · A, 64537:8520) */
 .gm-cv { top: 20px; height: 56px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 12px var(--sh); }
 .gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; filter: drop-shadow(0 3px 4px var(--sh2)); }
@@ -3293,6 +3303,12 @@ body.has-note .au-main { padding-bottom: 96px; }
   .ga { width: 96px; height: 96px; display: block; flex: none; }
   .gx { display: none; }
   .gm { display: block; }
+  /* the goal screen on phones (Figma: Intent collection / Mobile v2, 375 × 800): everything, Skip too, fits on load */
+  body[data-screen="intent"] .page { padding-top: 24px; }
+  #screen-intent .page-head h1 { font-size: 32px; line-height: 40px; letter-spacing: 0; text-wrap: wrap; }
+  #screen-intent .page-head p { min-height: 0; font-size: 14px; line-height: 20px; text-wrap: wrap; }
+  #screen-intent .intent-grid { margin-top: 20px; gap: 8px; }
+  #screen-intent .text-link { margin-top: 16px; }
   #screen-intent::before { width: 360px; height: 665px; top: 70px; }
   .intent-text { padding-inline: 0; }
   .btn { min-height: 44px; }
