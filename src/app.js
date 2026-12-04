@@ -73,7 +73,7 @@
     { id: 'build', title: 'Build my resume', desc: 'Start from LinkedIn or a file. AI helps with the rest.', icon: 'file',
       art: `<div class="gx">${gxCv('', 'left:68px;top:28px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 110, 6) + gxb(14, 83, 44, 8, 'is-ai') + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6) + gxb(14, 178, 99, 6))}
         ${gxPill('p-build', 'left:38px;top:134px', 'ai', 'AI writing', 'AI writing…')}</div>
-        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK}</span></div>` },
+        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK.replace('<path', '<defs><linearGradient id="gm-ai-grad" x1="0" x2="1"><stop stop-color="#666cff"/><stop offset="1" stop-color="#a066ff"/></linearGradient></defs><path')}</span></div>` },
     { id: 'tailor', title: 'Tailor my resume', desc: 'Paste a job ad and match your resume to its keywords.', icon: 'target',
       art: `<div class="gx">${gxCv('', 'left:92px;top:32px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 36, 11, 'is-kw') + gxb(57, 69, 46, 11, 'is-kw') + gxb(14, 83, 91, 6) + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6))}
         <div class="gx-ad">${gxb(8, 8, 40, 5)}${gxb(8, 18, 28, 4)}${gxb(8, 34, 26, 8, 'is-kw')}${gxb(38, 34, 32, 8, 'is-kw')}${gxb(8, 46, 34, 8, 'is-kw')}</div>

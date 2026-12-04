@@ -191,7 +191,7 @@ body.is-mobile .statusbar {
 .tone-jobs { background: var(--kr-beige); color: #b7791f; }
 .intent {
   position: relative; display: flex; flex-direction: column; gap: 16px; text-align: left;
-  background: var(--kr-white); border: 1px solid var(--kr-grey-60); border-radius: var(--radius-card);
+  background: var(--kr-white); border: 1px solid var(--kr-grey-40); border-radius: 24px;
   padding: 16px; cursor: pointer;
   transition: box-shadow .3s, border-color .25s ease-in-out;
 }
@@ -219,42 +219,44 @@ body.is-mobile .statusbar {
 /* Goal card pictures (Figma: Intent screen [new] – modal-style visuals, 64306:8606): a tinted panel, a blurred glow,
    a glass resume and one accent. .gx is the desktop picture (a 210px stage), .gm the phone thumbnail (96px).
    Still at rest; on hover or keyboard focus one or two pieces ease into place and back (500ms, the design's curve). */
-.ga { --ga-ease: cubic-bezier(.22, .8, .28, 1); --ga-dur: .5s; position: relative; height: 210px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
-.ga.t-build { background: linear-gradient(135deg, #fff7f6 8.3%, #ffd9d4 91.7%); --glow: #ffd9d4; --sh: rgba(160, 40, 31, .1); --sh2: rgba(160, 40, 31, .16); --ga-tint: rgba(255, 94, 89, .08); }
-.ga.t-tailor { background: linear-gradient(135deg, #f8f7ff 8.3%, #dcd9fb 91.7%); --glow: #dcd9fb; --sh: rgba(36, 33, 140, .1); --sh2: rgba(36, 33, 140, .16); --ga-tint: rgba(81, 78, 234, .06); }
-.ga.t-ats { background: linear-gradient(rgba(29, 163, 110, .08), rgba(29, 163, 110, .08)), linear-gradient(135deg, #f5fbf5 8.3%, #cfeccf 91.7%); --glow: #cfeccf; --sh: rgba(31, 90, 28, .1); --sh2: rgba(31, 90, 28, .16); --ga-tint: rgba(29, 163, 110, .08); }
-.ga.t-jobs { background: linear-gradient(135deg, #fffaf2 8.3%, #fde2b3 91.7%); --glow: #fde2b3; --sh: rgba(120, 80, 0, .1); --sh2: rgba(120, 80, 0, .16); --ga-tint: rgba(255, 193, 7, .12); }
+.ga { --ga-ease: cubic-bezier(.22, .8, .28, 1); --ga-dur: .5s; position: relative; height: 210px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; }
+.ga { background: var(--kr-white) linear-gradient(135deg, var(--g0) 8.3%, var(--g1) 91.7%); }
+.ga.t-build { --g0: rgba(255, 94, 89, .05); --g1: rgba(255, 94, 89, .24); --glow: rgba(255, 94, 89, .17); --sh: rgba(255, 94, 89, .16); --sh2: rgba(255, 94, 89, .26); --ga-tint: rgba(255, 94, 89, .08); }
+.ga.t-tailor { --g0: rgba(81, 78, 234, .05); --g1: rgba(81, 78, 234, .22); --glow: rgba(81, 78, 234, .17); --sh: rgba(81, 78, 234, .14); --sh2: rgba(81, 78, 234, .22); --ga-tint: rgba(81, 78, 234, .06); }
+.ga.t-ats { --g0: rgba(72, 173, 67, .06); --g1: rgba(72, 173, 67, .27); --glow: rgba(72, 173, 67, .17); --sh: rgba(72, 173, 67, .16); --sh2: rgba(72, 173, 67, .26); --ga-tint: rgba(72, 173, 67, .08); }
+.ga.t-ats { background: linear-gradient(rgba(72, 173, 67, .08), rgba(72, 173, 67, .08)), var(--kr-white) linear-gradient(135deg, var(--g0) 8.3%, var(--g1) 91.7%); }  /* its fixed 8% tint */
+.ga.t-jobs { --g0: rgba(255, 193, 7, .05); --g1: rgba(255, 193, 7, .28); --glow: rgba(255, 193, 7, .17); --sh: rgba(63, 63, 63, .13); --sh2: rgba(63, 63, 63, .21); --ga-tint: rgba(255, 193, 7, .12); }
 /* Hover: the picture's background deepens with a tint of its colour */
 .ga::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--ga-tint); opacity: 0; transition: opacity var(--ga-dur) var(--ga-ease); }
 .intent:is(:hover, :focus-visible) .ga::before { opacity: 1; }
 .gx, .gm { position: relative; overflow: hidden; flex: none; }
 .gx { width: 210px; height: 210px; }
-.gm { display: none; width: 96px; height: 96px; }
-.gx::before, .gm::before { content: ""; position: absolute; border-radius: 50%; background: var(--glow); opacity: .7; }
+.gm { display: none; width: 96px; height: 96px; transform: scale(calc(80 / 96)); transform-origin: 0 0; }
+.gx::before, .gm::before { content: ""; position: absolute; border-radius: 50%; background: var(--glow); }
 .gx::before { left: -50px; top: 100px; width: 160px; height: 160px; filter: blur(22px); }
 .gm::before { left: -24px; top: 44px; width: 72px; height: 72px; filter: blur(12px); }
-.gx-b { position: absolute; display: block; border-radius: 99px; background: #e3e3ea; }
+.gx-b { position: absolute; display: block; border-radius: 99px; background: rgba(63, 63, 63, .14); }
 .gx-b.is-av { border-radius: 50%; }
-.gx-b.is-ai { background: linear-gradient(170deg, #5345ff, #9c3eff); }
+.gx-b.is-ai { background: linear-gradient(90deg, #666cff, #a066ff); }
 .gx-b.is-kw { background: rgba(81, 78, 234, .24); }
 /* glass: the resume, the job ad and the job card */
 .gx-cv, .gx-ad, .gx-job, .gm-cv, .gm-job { position: absolute; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
 .gx-cv { width: 164px; height: 228px; border-radius: 15px; background: rgba(255, 255, 255, .66); box-shadow: 0 8px 20px var(--sh); }
 .gx-ad { left: 16px; top: 56px; width: 96px; height: 70px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .82); box-shadow: 0 8px 20px var(--sh); }
 .gx-job { left: 102px; top: 24px; width: 92px; height: 50px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .9); box-shadow: 0 8px 20px var(--sh); }
-.gx-co { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: #ffb61a; }
+.gx-co { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: var(--kr-yellow); }
 .gx-pill, .gx-score { position: absolute; box-sizing: border-box; border: 1px solid #fff; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); filter: drop-shadow(0 6px 8px var(--sh2)); color: var(--kr-grey-100); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .gx-pill { display: flex; align-items: center; gap: 6px; height: 30px; padding-left: 4px; border-radius: 15px; }
 .gx-ic { width: 18px; height: 18px; display: grid; place-items: center; flex: none; border-radius: 99px; }
-.gx-ic.ai { background: linear-gradient(135deg, #5345ff 8%, #9c3eff 92%); }
+.gx-ic.ai { background: linear-gradient(90deg, #666cff, #a066ff); }
 .gx-ic.blue { background: var(--kr-blue); }
 .gx-ic.green { background: #48ad43; }
 /* the ATS score bar: 72, and 94 on hover */
 .gx-score { left: 16px; top: 110px; width: 178px; height: 44px; display: flex; align-items: center; gap: 15px; padding: 0 15px 0 12px; border-radius: 22px; }
-.gx-track { --v: 71%; position: relative; flex: 1; height: 6px; border-radius: 3px; background: #ececf0; }
-.gx-fill { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #ffd54a); clip-path: inset(0 calc(100% - var(--v)) 0 0 round 3px); transition: clip-path var(--ga-dur) var(--ga-ease); }
-.gx-knob { position: absolute; top: 50%; left: var(--v); width: 28px; height: 28px; display: grid; place-items: center; box-sizing: border-box; border: 2px solid #ffb61a; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(31, 90, 28, .14); transform: translate(-50%, -50%); transition: left var(--ga-dur) var(--ga-ease), border-color var(--ga-dur) var(--ga-ease); }
-.gx-knob b { grid-area: 1 / 1; font-weight: 500; color: #8a5d00; transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
+.gx-track { --v: 71%; position: relative; flex: 1; height: 6px; border-radius: 3px; background: rgba(63, 63, 63, .1); }
+.gx-fill { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #ff5e59, var(--kr-yellow) 55%, var(--kr-yellow)); clip-path: inset(0 calc(100% - var(--v)) 0 0 round 3px); transition: clip-path var(--ga-dur) var(--ga-ease); }
+.gx-knob { position: absolute; top: 50%; left: var(--v); width: 28px; height: 28px; display: grid; place-items: center; box-sizing: border-box; border: 2px solid var(--kr-yellow); border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(72, 173, 67, .14); transform: translate(-50%, -50%); transition: left var(--ga-dur) var(--ga-ease), border-color var(--ga-dur) var(--ga-ease); }
+.gx-knob b { grid-area: 1 / 1; font-weight: 500; color: var(--kr-grey-100); transition: opacity calc(var(--ga-dur) * .6) var(--ga-ease); }
 .gx-knob .after { color: #2e732b; }
 /* Hover and focus, from Figma's Hover variants: the resume never moves; only the accent moves or counts up */
 .gx-pill, .gx-ad, .gx-job, .gx .gx-b.is-ai { transition: transform var(--ga-dur) var(--ga-ease), width var(--ga-dur) var(--ga-ease), left var(--ga-dur) var(--ga-ease), top var(--ga-dur) var(--ga-ease); }
@@ -268,7 +270,7 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible) .gx .gx-b.is-ai { width: 100px !important; }                        /* the AI line writes on */
 .intent:is(:hover, :focus-visible) .gx-ad { left: 44px; }                                          /* the job ad slides onto the resume; 6 → 8 of 8 */
 .intent:is(:hover, :focus-visible) .gx-track { --v: 94%; }                                         /* 72 → 98 */
-.intent:is(:hover, :focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #48ad43); }
+.intent:is(:hover, :focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, var(--kr-yellow) 55%, #48ad43); }
 .intent:is(:hover, :focus-visible) .gx-knob { border-color: #48ad43; }
 .gx-pill.p-jobs { width: 109px; }
 .intent:is(:hover, :focus-visible) .gx-pill.p-jobs { width: 110px; transform: translateX(-1px); }  /* 92 → 96% match */
@@ -278,13 +280,14 @@ body.is-mobile .statusbar {
 #screen-intent::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 20px; width: min(1163px, 100cqw); height: 697px; border-radius: 50%; background: var(--kr-white); opacity: .75; filter: blur(50px); transform: translateX(-50%); pointer-events: none; }
 /* phone thumbnails (Figma: Goal card · Mobile · A, 64537:8520) */
 .gm-cv { top: 20px; height: 56px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 12px var(--sh); }
-.gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; filter: drop-shadow(0 3px 4px var(--sh2)); }
+.gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; background: #fff; filter: drop-shadow(0 3px 4px var(--sh2)); }
 .gm-badge svg { width: 14px; height: 14px; }
-.gm-badge.ai { background: linear-gradient(135deg, #5345ff 8%, #9c3eff 92%); }
-.gm-badge.blue { border-radius: 13px; background: var(--kr-blue); }
+.gm-badge.ai path { fill: url(#gm-ai-grad); }
+.gm-badge.blue { border-radius: 13px; }
+.gm-badge.blue path { stroke: var(--kr-blue); }
 .gm-ring { position: absolute; left: 16px; top: 16px; width: 64px; height: 64px; box-sizing: border-box; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; background: rgba(255, 255, 255, .82); box-shadow: 0 4px 12px var(--sh); }
 .gm-ring svg, .gm-ring b { grid-area: 1 / 1; }
-.gm-ring b { font-size: 18px; line-height: 20px; font-weight: 500; color: #2e732b; }
+.gm-ring b { font-size: 18px; line-height: 20px; font-weight: 500; color: #48ad43; }
 .gm-job { left: 14px; top: 18px; width: 68px; height: 40px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .86); box-shadow: 0 4px 12px var(--sh); }
 .gm-job .gx-co { left: 6px; top: 6px; border-radius: 7px; }
 .gm-match { position: absolute; left: 20px; top: 52px; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 5px; border-radius: 13px; background: rgba(255, 255, 255, .95); filter: drop-shadow(0 3px 5px var(--sh2)); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--kr-grey-100); }
@@ -3300,20 +3303,23 @@ body.has-note .au-main { padding-bottom: 96px; }
   .intent-grid, .intent-grid:not(.is-list) { grid-template-columns: 1fr; gap: 12px; }
   .irow { padding: 14px; gap: 14px; }
   /* Goal cards as rows (Figma's mobile card): a 96px picture on the left, its 156px stage scaled to 72px */
-  .intent { flex-direction: row; align-items: center; gap: 20px; padding: 12px; }
-  .ga { width: 96px; height: 96px; display: block; flex: none; }
+  .intent { flex-direction: row; align-items: center; gap: 20px; padding: 15px; }
+  .intent-title { font-size: 16px; }
+  .ga { width: 80px; height: 80px; display: block; flex: none; }
   .gx { display: none; }
   .gm { display: block; }
   /* the goal screen on phones (Figma: Intent collection / Mobile v2, 375 × 800): everything, Skip too, fits on load */
-  body[data-screen="intent"] .page { padding-top: 24px; }
-  #screen-intent::before { width: 360px; height: 665px; top: 70px; }
+  body[data-screen="intent"] .page { padding-top: 20px; }
+  body[data-screen="intent"] .topbar { padding-block: 20px; }
+  body[data-screen="intent"] .topbar .logo svg { width: 152px; }
+  #screen-intent::before { width: 360px; height: 639px; top: 102px; }
   /* phones have no hover: a tap leaves the card as it is (no tint, no shadow, nothing moves) */
   .intent:hover:not(:focus-visible) { box-shadow: none; }
   .intent:hover:not(:focus-visible) .ga::before { opacity: 0; }
   #screen-intent .page-head h1 { font-size: 32px; line-height: 40px; letter-spacing: 0; text-wrap: wrap; }
   #screen-intent .page-head p { min-height: 0; font-size: 14px; line-height: 20px; text-wrap: wrap; }
-  #screen-intent .intent-grid { margin-top: 20px; gap: 8px; }
-  #screen-intent .text-link { margin-top: 16px; }
+  #screen-intent .intent-grid { margin-top: 32px; gap: 8px; }
+  #screen-intent .text-link { margin-top: 28px; }
   .intent-text { padding-inline: 0; }
   .btn { min-height: 44px; }
 }
@@ -3342,8 +3348,8 @@ body.has-note .au-main { padding-bottom: 96px; }
   .intent:hover:not(:focus-visible) .gx .gx-b.is-ai { width: 44px !important; }
   .intent:hover:not(:focus-visible) .gx-ad { left: 16px; }
   .intent:hover:not(:focus-visible) .gx-track { --v: 71%; }
-  .intent:hover:not(:focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, #ffb61a 55%, #ffd54a); }
-  .intent:hover:not(:focus-visible) .gx-knob { border-color: #ffb61a; }
+  .intent:hover:not(:focus-visible) .gx-fill { background: linear-gradient(90deg, #ff5e59, var(--kr-yellow) 55%, var(--kr-yellow)); }
+  .intent:hover:not(:focus-visible) .gx-knob { border-color: var(--kr-yellow); }
   .intent:hover:not(:focus-visible) .gx-pill.p-build { width: 101px; }
   .intent:hover:not(:focus-visible) .gx-pill.p-jobs { width: 109px; }
   .intent:hover:not(:focus-visible) .gx-job { left: 102px; top: 24px; }
@@ -3426,7 +3432,7 @@ body.has-note .au-main { padding-bottom: 96px; }
 <p class="sr-only" id="flow-live" aria-live="polite"></p>
 <aside class="proto-note" id="proto-note" aria-label="Wireframe note" hidden><b>Note</b><span class="pn-text"></span></aside>
 <!-- Prototype version: bumped with every update, patch or minor by its size, the major only when asked (see CLAUDE.md) -->
-<div class="proto-ver" aria-label="Prototype version 2.46.3">v2.46.3</div>
+<div class="proto-ver" aria-label="Prototype version 2.46.3">v2.46.4</div>
 
 <div class="proto" role="group" aria-label="Prototype controls">
   <button class="proto-reset proto-toggle" type="button" data-action="proto-toggle" aria-expanded="false" aria-label="Prototype controls">
@@ -3561,7 +3567,7 @@ body.has-note .au-main { padding-bottom: 96px; }
     { id: 'build', title: 'Build my resume', desc: 'Start from LinkedIn or a file. AI helps with the rest.', icon: 'file',
       art: `<div class="gx">${gxCv('', 'left:68px;top:28px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 110, 6) + gxb(14, 83, 44, 8, 'is-ai') + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6) + gxb(14, 178, 99, 6))}
         ${gxPill('p-build', 'left:38px;top:134px', 'ai', 'AI writing', 'AI writing…')}</div>
-        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK}</span></div>` },
+        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK.replace('<path', '<defs><linearGradient id="gm-ai-grad" x1="0" x2="1"><stop stop-color="#666cff"/><stop offset="1" stop-color="#a066ff"/></linearGradient></defs><path')}</span></div>` },
     { id: 'tailor', title: 'Tailor my resume', desc: 'Paste a job ad and match your resume to its keywords.', icon: 'target',
       art: `<div class="gx">${gxCv('', 'left:92px;top:32px', GX_HEAD + gxb(14, 54, 43, 8) + gxb(14, 69, 36, 11, 'is-kw') + gxb(57, 69, 46, 11, 'is-kw') + gxb(14, 83, 91, 6) + gxb(14, 108, 53, 8) + gxb(14, 124, 104, 6) + gxb(14, 137, 80, 6) + gxb(14, 151, 94, 6) + gxb(14, 165, 67, 6))}
         <div class="gx-ad">${gxb(8, 8, 40, 5)}${gxb(8, 18, 28, 4)}${gxb(8, 34, 26, 8, 'is-kw')}${gxb(38, 34, 32, 8, 'is-kw')}${gxb(8, 46, 34, 8, 'is-kw')}</div>
