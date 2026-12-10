@@ -23,6 +23,8 @@ html = (html
 
 # __ASSET:<path under assets/>__ becomes a data URI (the upgrade pages' logos, icons and photos)
 MIME = {".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg"}
+# __SVG:<path under assets/>__ becomes the file's own markup (the goal cards' pictures, animated by CSS)
+html = re.sub(r"__SVG:([\w./-]+)__", lambda m: (root / "assets" / m.group(1)).read_text().strip(), html)
 html = re.sub(r"__ASSET:([\w./-]+)__", lambda m: data_uri("assets/" + m.group(1), MIME[pathlib.Path(m.group(1)).suffix]), html)
 
 html = html.replace("__LOGO_SYMBOL__",(root / "assets/kickresume-symbol-red.svg").read_text().strip()
