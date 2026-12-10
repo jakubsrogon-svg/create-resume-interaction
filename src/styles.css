@@ -228,7 +228,7 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible, .is-hov) .ga::before { opacity: 1; }
 .gx, .gm { position: relative; overflow: hidden; flex: none; }
 .gx { width: 210px; height: 210px; }
-.gm { display: none; width: 96px; height: 96px; transform: scale(calc(80 / 96)); transform-origin: 0 0; }
+.gm { display: none; position: absolute !important; left: 0; top: 0; width: 96px; height: 96px; transform: scale(calc(80 / 96)); transform-origin: 0 0; }  /* pinned to the 80px frame's corner, then scaled to fill it */
 .gx::before, .gm::before { content: ""; position: absolute; border-radius: 50%; background: var(--glow); }
 .gx::before { left: -50px; top: 100px; width: 160px; height: 160px; filter: blur(22px); }
 .gm::before { left: -24px; top: 44px; width: 72px; height: 72px; filter: blur(12px); }
@@ -292,7 +292,9 @@ body.is-mobile .statusbar {
 .gsvg #build-text-4 { clip-path: inset(0 120px 0 0 round 2px); }
 .gsvg #build-text-5 { clip-path: inset(0 92px 0 0 round 2px); }
 .gsvg :is(#tailor-word-3, #tailor-word-7, #tailor-word-9, #tailor-word-12, #tailor-word-14, #tailor-word-16, #tailor-word-17, #tailor-word-21) { clip-path: inset(0 60% 0 0 round 2px); }
-.gsvg #ats-score-fill { clip-path: inset(0 68px 0 0 round 8px); }  /* its end under the knob's centre, so the two travel together */
+/* ATS fill: a round-capped line drawn with stroke-dashoffset (68 → 0), the knob's own easing and distance, so they move as one
+   in every browser (a clip-path on an SVG shape doesn't animate the same everywhere); its end sits under the knob's centre */
+.gsvg #ats-score-fill { stroke-dashoffset: 68px; transition: stroke-dashoffset var(--ga-dur) var(--ga-ease), opacity var(--ga-dur) var(--ga-ease); }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-dot-3, .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-title-4 { transition-delay: 80ms; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-text-4 { transition-delay: 60ms; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-text-5 { transition-delay: 120ms; }
@@ -303,7 +305,7 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#build-glow, #tailor-glow, #ats-glow, #jobs-glow) { opacity: .16; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#build-hover-tint, #tailor-hover-tint, #ats-hover-tint, #jobs-hover-tint) { opacity: .08; }
 /* every resume moves or turns a little */
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-cv { translate: -4px -3px; rotate: -2deg; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-cv { rotate: 2deg; }  /* as Tailor's */
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #tailor-cv { rotate: 2deg; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-cv { translate: 0 -4px; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #jobs-cv { translate: 4px 0; }
@@ -315,10 +317,10 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#tailor-word-3, #tailor-word-7, #tailor-word-9, #tailor-word-12, #tailor-word-14, #tailor-word-16, #tailor-word-17, #tailor-word-21) { clip-path: inset(0 0 0 0 round 2px); }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#tailor-word-9, #tailor-word-12, #tailor-word-16) { opacity: .2; fill: #514EEA; }
 /* ATS: 55 → 98; the knob turns green and keeps its white stroke */
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob { translate: 70px 0; fill: #48AD43; }
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob-value { opacity: 0; translate: 70px 0; }
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob-value-hover { opacity: 1; translate: 70px 0; }
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-score-fill { clip-path: inset(0 0 0 0 round 8px); opacity: .6; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob { translate: 68px 0; fill: #48AD43; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob-value { opacity: 0; translate: 68px 0; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-knob-value-hover { opacity: 1; translate: 68px 0; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-score-fill { stroke-dashoffset: 0; opacity: .6; }
 .gsvg #ats-score-track rect:last-child { transition: fill var(--ga-dur) var(--ga-ease), fill-opacity var(--ga-dur) var(--ga-ease); }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-score-track rect:last-child { fill: #48AD43; fill-opacity: .1; }
 /* Jobs: three job posts fan out; the check pill drops down and leaves */
