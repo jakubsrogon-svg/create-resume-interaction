@@ -277,10 +277,13 @@ body.is-mobile .statusbar {
 .intent:is(:hover, :focus-visible, .is-hov) .gx-job { left: 94px; top: 36px; }
 /* v4 pictures (Figma: Goal card · glass · real templates · minimal (v4 · placeholder labels), 65286:12122): SVGs exported
    from Figma with named layers (assets/goal-svg/, inlined); they carry their own panel, glow and hover tint. Hover = Figma's Hover
-   state, plus the user's changes: every resume moves or turns a little, the ATS knob keeps its white stroke at 98, the jobs
+   state, plus the user's changes: every resume moves or turns a little (the ATS one only lifts), Build's pill stays put, the ATS knob keeps its white stroke at 98, the jobs
    check pill drops down and leaves, Tailor's lines grow more than they tint. */
-.intent .ga:has(.gx-svg) { background: none; }
-.intent .ga:has(.gx-svg)::before, .gx.gx-svg::before { display: none; }
+@container (min-width: 561px) {  /* desktop only: phones keep the panel behind their .gm thumbnail */
+  .intent .ga:has(.gx-svg) { background: none; }
+  .intent .ga:has(.gx-svg)::before { display: none; }
+}
+.gx.gx-svg::before { display: none; }
 .gx-svg .gsvg { display: block; width: 210px; height: 210px; }
 .gx-svg .gsvg [id] { transform-box: fill-box; transform-origin: center; }
 .gsvg [id] { transition: opacity var(--ga-dur) var(--ga-ease), translate var(--ga-dur) var(--ga-ease), rotate var(--ga-dur) var(--ga-ease), clip-path var(--ga-dur) var(--ga-ease), fill var(--ga-dur) var(--ga-ease), fill-opacity var(--ga-dur) var(--ga-ease), stroke var(--ga-dur) var(--ga-ease); }
@@ -289,7 +292,7 @@ body.is-mobile .statusbar {
 .gsvg #build-text-4 { clip-path: inset(0 120px 0 0 round 2px); }
 .gsvg #build-text-5 { clip-path: inset(0 92px 0 0 round 2px); }
 .gsvg :is(#tailor-word-3, #tailor-word-7, #tailor-word-9, #tailor-word-12, #tailor-word-14, #tailor-word-16, #tailor-word-17, #tailor-word-21) { clip-path: inset(0 60% 0 0 round 2px); }
-.gsvg #ats-score-fill { clip-path: inset(0 63px 0 0 round 8px); }
+.gsvg #ats-score-fill { clip-path: inset(0 68px 0 0 round 8px); }  /* its end under the knob's centre, so the two travel together */
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-dot-3, .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-title-4 { transition-delay: 80ms; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-text-4 { transition-delay: 60ms; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-text-5 { transition-delay: 120ms; }
@@ -302,13 +305,12 @@ body.is-mobile .statusbar {
 /* every resume moves or turns a little */
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-cv { translate: -4px -3px; rotate: -2deg; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #tailor-cv { rotate: 2deg; }
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-cv { translate: 0 -4px; rotate: 1.5deg; }
+.intent:is(:hover, :focus-visible, .is-hov) .gsvg #ats-cv { translate: 0 -4px; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #jobs-cv { translate: 4px 0; }
 /* Build: the AI line and the lines after it write on */
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-ai-line { clip-path: inset(0 0 0 0 round 2px); }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#build-text-3, #build-text-4, #build-text-5) { clip-path: inset(0 0 0 0 round 2px); opacity: .08; }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#build-dot-3, #build-title-4) { opacity: .16; }
-.intent:is(:hover, :focus-visible, .is-hov) .gsvg #build-pill { translate: 16px 0; }
 /* Tailor: the lines grow to full length; three of them turn lightly blue */
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#tailor-word-3, #tailor-word-7, #tailor-word-9, #tailor-word-12, #tailor-word-14, #tailor-word-16, #tailor-word-17, #tailor-word-21) { clip-path: inset(0 0 0 0 round 2px); }
 .intent:is(:hover, :focus-visible, .is-hov) .gsvg :is(#tailor-word-9, #tailor-word-12, #tailor-word-16) { opacity: .2; fill: #514EEA; }
@@ -332,7 +334,8 @@ body.is-mobile .statusbar {
 .gm-cv { top: 20px; height: 56px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 12px var(--sh); }
 .gm-badge { position: absolute; left: 58px; top: 54px; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #fff; border-radius: 8px; background: #fff; filter: drop-shadow(0 3px 4px var(--sh2)); }
 .gm-badge svg { width: 14px; height: 14px; }
-.gm-badge.ai path { fill: url(#gm-ai-grad); }
+.gm-badge.ai path { fill: #ff5e59; }  /* Figma mobile: the coral sparkle */
+.gm .gx-b.is-coral { background: #ff5e59; }  /* and the coral AI line */
 .gm-badge.blue { border-radius: 13px; }
 .gm-badge.blue path { stroke: var(--kr-blue); }
 .gm-ring { position: absolute; left: 16px; top: 16px; width: 64px; height: 64px; box-sizing: border-box; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; background: rgba(255, 255, 255, .82); box-shadow: 0 4px 12px var(--sh); }

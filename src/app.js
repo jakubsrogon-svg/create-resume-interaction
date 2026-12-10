@@ -67,15 +67,15 @@
   /* v4 pictures: Figma SVGs with named layers (assets/goal-svg/), inlined by build.py so CSS can animate their layers */
   const GOAL_SVG = { build: `__SVG:goal-svg/build.svg__`, tailor: `__SVG:goal-svg/tailor.svg__`, ats: `__SVG:goal-svg/ats.svg__`, jobs: `__SVG:goal-svg/jobs.svg__` };
   const GOALS = [
-    { id: 'build', title: 'Build my resume', desc: 'Start from LinkedIn or a file. AI helps with the rest.', icon: 'file',
+    { id: 'build', title: 'Build my resume', desc: 'Start from LinkedIn, a file, or scratch. AI does the rest.', icon: 'file',
       art: `<div class="gx gx-svg">${GOAL_SVG.build}</div>
-        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai')}</div><span class="gm-badge ai">${GX_SPARK.replace('<path', '<defs><linearGradient id="gm-ai-grad" x1="0" x2="1"><stop stop-color="#666cff"/><stop offset="1" stop-color="#a066ff"/></linearGradient></defs><path')}</span></div>` },
-    { id: 'tailor', title: 'Tailor my resume', desc: 'Paste a job ad and match your resume to its keywords.', icon: 'target',
+        <div class="gm"><div class="gm-cv" style="left:18px;width:60px">${gxb(8, 9, 30, 5)}${gxb(8, 19, 40, 4)}${gxb(8, 31, 34, 5, 'is-ai is-coral')}</div><span class="gm-badge ai">${GX_SPARK}</span></div>` },
+    { id: 'tailor', title: 'Tailor my resume', desc: 'Paste a job post. Make your resume look written for it.', icon: 'target',
       art: `<div class="gx gx-svg">${GOAL_SVG.tailor}</div>
         <div class="gm"><div class="gm-cv" style="left:16px;width:64px">${gxb(8, 9, 28, 5)}${gxb(8, 21, 22, 8, 'is-kw')}${gxb(33, 21, 18, 8, 'is-kw')}${gxb(8, 33, 30, 8, 'is-kw')}</div><span class="gm-badge blue">${GX_TICK}</span></div>` },
-    { id: 'ats', title: 'Pass the ATS check', desc: 'Find and fix what could get your resume auto-rejected.', icon: 'shield',
+    { id: 'ats', title: 'Optimize for ATS', desc: 'Find and fix what could get your resume auto-rejected.', icon: 'shield',
       art: `<div class="gx gx-svg">${GOAL_SVG.ats}</div>
-        <div class="gm"><span class="gm-ring"><svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#dcefdc" stroke-width="5"/><circle cx="26" cy="26" r="23" fill="none" stroke="#48ad43" stroke-width="5" stroke-linecap="round" stroke-dasharray="141.6 144.5" transform="rotate(-90 26 26)"/></svg><b>98</b></span></div>` },
+        <div class="gm"><span class="gm-ring"><svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="23.9" fill="none" stroke="rgba(63,63,63,.11)" stroke-width="4.2"/><circle cx="26" cy="26" r="23.9" fill="none" stroke="#48ad43" stroke-width="4.2" stroke-dasharray="141.2 150.2" transform="rotate(-90 26 26)"/></svg><b>98</b></span></div>` },
     { id: 'jobs', title: 'Get matched to jobs', desc: 'AI finds roles that fit you and shows how well you match.', icon: 'briefcase',
       art: `<div class="gx gx-svg">${GOAL_SVG.jobs}</div>
         <div class="gm"><div class="gm-job"><span class="gx-co">${GX_CASE}</span>${gxb(36, 10, 22, 5)}${gxb(36, 20, 16, 4)}</div><span class="gm-match"><span class="gx-ic green">${GX_TICK}</span>96%</span></div>` }
