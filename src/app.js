@@ -91,6 +91,22 @@
   ];
 
   let intentLayout = 'grid';
+  /* A goal card's hover plays to the end: .is-hov holds the hover state at least as long as the animation
+     (--ga-dur), so a quick pass doesn't cut it off, and leaving plays it back the whole way. */
+  const GA_HOLD = 500;
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const c = e.target.closest && e.target.closest('.intent');
+    if (!c || c.classList.contains('is-hov')) { if (c) clearTimeout(c._gaOff); return; }
+    c.classList.add('is-hov'); c._gaAt = performance.now();
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const c = e.target.closest && e.target.closest('.intent');
+    if (!c || c.contains(e.relatedTarget)) return;
+    clearTimeout(c._gaOff);
+    c._gaOff = setTimeout(() => c.classList.remove('is-hov'), Math.max(0, GA_HOLD - (performance.now() - (c._gaAt || 0))));
+  });
   function renderIntents() {
     const grid = document.getElementById('intent-grid');
     grid.classList.toggle('is-list', intentLayout === 'list');
